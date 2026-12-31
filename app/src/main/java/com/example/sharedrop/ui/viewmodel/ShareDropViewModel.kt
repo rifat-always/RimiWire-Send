@@ -48,6 +48,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -63,7 +64,11 @@ class ShareDropViewModel(
     val container: ShareDropContainer
 ) : ViewModel() {
 
+    private val _onboardingState = MutableStateFlow<Boolean?>(null)
+    val onboardingState: StateFlow<Boolean?> = _onboardingState.asStateFlow()
+
     val settings: StateFlow<AppSettings> = container.settingsRepository.settings
+        .onEach { _onboardingState.value = it.onboardingCompleted }
         .stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
 
     val history: StateFlow<List<TransferHistoryRecord>> = container.transferRepository.observeHistory()
@@ -694,6 +699,7 @@ class ShareDropViewModel(
     }
 
     fun markOnboardingCompleted() {
+        _onboardingState.value = true
         viewModelScope.launch { container.settingsRepository.markOnboardingCompleted() }
     }
 

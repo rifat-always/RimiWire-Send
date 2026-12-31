@@ -110,6 +110,7 @@ fun ShareDropRoot(
     val snackbarHostState = remember { SnackbarHostState() }
 
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val onboardingState by viewModel.onboardingState.collectAsStateWithLifecycle()
     val history by viewModel.history.collectAsStateWithLifecycle()
     val peers by viewModel.discoveredPeers.collectAsStateWithLifecycle()
     val status by viewModel.connectionStatus.collectAsStateWithLifecycle()
@@ -303,7 +304,7 @@ fun ShareDropRoot(
         ) {
             composable(ShareDropRoutes.SPLASH) {
                 SplashScreen(
-                    onboardingCompleted = settings.onboardingCompleted,
+                    onboardingCompleted = onboardingState,
                     onNavigateNext = { showOnboarding ->
                         val dest = if (showOnboarding) ShareDropRoutes.ONBOARDING else ShareDropRoutes.HOME
                         navController.navigate(dest) {
