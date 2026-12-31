@@ -1,0 +1,6 @@
+{
+  "name": "RimiWire Send",
+  "description": "Offline-first peer-to-peer file sharing over Wi-Fi Direct, Local Wi-Fi, Hotspot, QR pairing, and browser Web Share with end-to-end encryption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
