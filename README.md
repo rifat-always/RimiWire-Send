@@ -1,8 +1,8 @@
-# ShareDrop
+# RimiWire Send
 
 **Share Anything. Anywhere. No Internet Required.**
 
-ShareDrop is an offline-first native Android file-sharing app built with Kotlin, Jetpack Compose, Material 3, Room, DataStore, CameraX, ZXing, and an embedded Ktor CIO local web server.
+RimiWire Send is an offline-first native Android file-sharing app built with Kotlin, Jetpack Compose, Material 3, Room, DataStore, CameraX, ZXing, and an embedded Ktor CIO local web server.
 
 ## Key Capabilities
 - **Local Wi-Fi (NSD / mDNS)** automatic peer discovery & advertising.
@@ -11,8 +11,9 @@ ShareDrop is an offline-first native Android file-sharing app built with Kotlin,
 - **QR Code Pairing** with short-lived one-time tokens, expiration enforcement, and CameraX + ZXing scanning.
 - **End-to-End Encrypted Transfers** using ephemeral ECDH P-256 key agreement, per-session AES-256-GCM 64 KB chunk framing, explicit receiver confirmation with 6-digit SAS code, and SHA-256 checksum verification.
 - **Group Sharing** sending independently encrypted streams to multiple recipients with configurable concurrency.
-- **Web Share Mode** powered by an embedded **Ktor CIO** HTTP + WebSocket server bound strictly to your local LAN interface with token auth and explicit browser approval.
-- **Built-in File Manager & Room Transfer History** with zero broad storage permissions (uses Android Photo Picker + SAF + app-scoped received storage).
+- **Web Share Mode** powered by an embedded **Ktor CIO** HTTP + WebSocket server bound strictly to your local LAN interface with token auth, optional 4-digit PIN lock, and explicit browser approval.
+- **Built-in File Manager & Room Transfer History** with zero broad storage permissions (uses Android Photo Picker + SAF + app-scoped received storage), in-app video preview, and share menu text/link support.
+- **Quick Actions & Feedback** including Quick Settings Tile, Home screen widget, Quick-Send trusted devices strip, haptic/sound transfer feedback, and in-app GitHub Releases updater with changelog viewer.
 - **Dark, Light, and System Default** Material 3 themes.
 
 ## Architecture
@@ -24,7 +25,9 @@ ShareDrop is an offline-first native Android file-sharing app built with Kotlin,
 - `pairing/` — `QrCodeUtils` (ZXing generate/decode & payload validation).
 - `webshare/` — `WebShareServer` (embedded Ktor CIO + WebSockets).
 - `filemanager/` — `LocalFileRepository`.
-- `ui/` — Material 3 Compose screens, shared components, navigation, and `ShareDropViewModel`.
+- `update/` — `AppUpdateManager` (GitHub Releases updater, rate-limit redirect fallback, APK auto-cleanup, release changelog fetcher).
+- `widget/` — Quick Settings Tile and Home screen quick-actions widget.
+- `ui/` — Material 3 Compose screens, shared components, navigation, and `ShareDropViewModel` (internal class name preserved for code continuity).
 
 ## Security Notes
 - No cloud uploads, backend servers, accounts, or analytics SDKs.

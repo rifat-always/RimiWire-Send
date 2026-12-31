@@ -19,7 +19,7 @@ import java.io.File
 import java.util.UUID
 
 /**
- * Real file manager backed by ShareDrop's zero-permission public MediaStore folders
+ * Real file manager backed by RimiWire Send's zero-permission public MediaStore folders
  * (Pictures/ShareDrop, Movies/ShareDrop, Music/ShareDrop, Download/ShareDrop on Android 10+)
  * plus legacy app-internal received files.
  */
@@ -32,7 +32,7 @@ class LocalFileRepository(private val context: Context) {
     ): List<SharedFileItem> = withContext(Dispatchers.IO) {
         val combined = LinkedHashMap<String, SharedFileItem>()
 
-        // 1. Public MediaStore rows owned by ShareDrop (Android 10+, zero broad permissions)
+        // 1. Public MediaStore rows owned by RimiWire Send (Android 10+, zero broad permissions)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val collections = listOf(
                 MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
@@ -153,7 +153,7 @@ class LocalFileRepository(private val context: Context) {
 
                 val baseDir = FileUtils.receivedDir(context)
                 val source = item.localPath?.let(::File)
-                    ?: error("Only files stored inside ShareDrop can be renamed here.")
+                    ?: error("Only files stored inside RimiWire Send can be renamed here.")
                 require(FileUtils.isPathConfined(baseDir, source)) { "Invalid file path." }
                 val target = FileUtils.resolveConfinedFile(baseDir, safeName)
                 check(source.renameTo(target)) { "Could not rename file." }
@@ -182,7 +182,7 @@ class LocalFileRepository(private val context: Context) {
 
             val baseDir = FileUtils.receivedDir(context)
             val source = item.localPath?.let(::File)
-                ?: error("Only files stored inside ShareDrop can be deleted here.")
+                ?: error("Only files stored inside RimiWire Send can be deleted here.")
             require(FileUtils.isPathConfined(baseDir, source)) { "Invalid file path." }
             check(source.delete()) { "Could not delete file." }
             Unit

@@ -2,7 +2,7 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ShareDrop Design Specification — Dark Theme Tokens
+// RimiWire Send Design Specification — Dark Theme Tokens
 val DarkBackground = Color(0xFF101416)
 val DarkSurface = Color(0xFF171E20)
 val DarkSurfaceElevated = Color(0xFF20292B)
@@ -20,7 +20,7 @@ val DarkSuccess = Color(0xFF65C99A)
 val DarkWarning = Color(0xFFE7B96B)
 val DarkError = Color(0xFFF08B86)
 
-// ShareDrop Design Specification — Light Theme Tokens
+// RimiWire Send Design Specification — Light Theme Tokens
 val LightBackground = Color(0xFFF5F7F6)
 val LightSurface = Color(0xFFFFFFFF)
 val LightSurfaceElevated = Color(0xFFFFFFFF)

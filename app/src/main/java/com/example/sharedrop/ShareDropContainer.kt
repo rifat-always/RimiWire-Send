@@ -19,7 +19,7 @@ import com.example.sharedrop.update.AppUpdateManager
 import com.example.sharedrop.webshare.WebShareServer
 
 /**
- * Clean constructor-injection dependency container for ShareDrop.
+ * Clean constructor-injection dependency container for RimiWire Send.
  */
 class ShareDropContainer(context: Context) {
     val appContext: Context = context.applicationContext

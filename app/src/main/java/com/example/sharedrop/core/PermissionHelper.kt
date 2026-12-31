@@ -45,14 +45,14 @@ object PermissionHelper {
 
     fun discoveryRationale(): String {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            "ShareDrop needs Nearby Wi-Fi Devices permission to discover Android phones via Wi-Fi Direct and Local-Only Hotspot. Your location is never collected."
+            "RimiWire Send needs Nearby Wi-Fi Devices permission to discover Android phones via Wi-Fi Direct and Local-Only Hotspot. Your location is never collected."
         } else {
-            "Android 12 and below require Location permission for Wi-Fi Direct peer discovery. ShareDrop never tracks or stores your GPS location."
+            "Android 12 and below require Location permission for Wi-Fi Direct peer discovery. RimiWire Send never tracks or stores your GPS location."
         }
     }
 
     const val CAMERA_RATIONALE =
-        "Camera access is used solely on-device to scan temporary ShareDrop QR pairing codes."
+        "Camera access is used solely on-device to scan temporary RimiWire Send QR pairing codes."
 
     const val NOTIFICATION_RATIONALE =
         "Notifications keep you updated on transfer progress and incoming file requests while the app runs in the background."

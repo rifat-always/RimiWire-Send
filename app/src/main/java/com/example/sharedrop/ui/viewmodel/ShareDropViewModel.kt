@@ -56,7 +56,7 @@ import java.io.File
 
 /**
  * Shared coordinator ViewModel bridging Jetpack Compose screens with
- * the ShareDrop domain, Room database, DataStore, connection adapters,
+ * the RimiWire Send domain, Room database, DataStore, connection adapters,
  * encrypted TransferEngine, QR pairing, and embedded Ktor WebShareServer.
  */
 class ShareDropViewModel(
@@ -451,7 +451,7 @@ class ShareDropViewModel(
                 runCatching {
                     val temp = File.createTempFile("sharedrop_note_", ".txt", container.appContext.cacheDir)
                     temp.writeText(message.text)
-                    val safeName = FileUtils.sanitizeFileName("ShareDrop_Note_${System.currentTimeMillis()}.txt")
+                    val safeName = FileUtils.sanitizeFileName("RimiWireSend_Note_${System.currentTimeMillis()}.txt")
                     FileUtils.saveReceivedFile(
                         context = container.appContext,
                         tempFile = temp,
@@ -551,7 +551,7 @@ class ShareDropViewModel(
                     }.getOrDefault(false)
                 }
             } else {
-                // Fallback for received files: look up matching file inside ShareDrop's received storage
+                // Fallback for received files: look up matching file inside RimiWire Send's received storage
                 val localMatches = container.fileRepository.listReceivedFiles(query = record.fileName)
                 localMatches.filter { it.name == record.fileName && (record.fileSize <= 0L || it.sizeBytes == record.fileSize) }
                     .take(1)
@@ -795,8 +795,16 @@ class ShareDropViewModel(
                     _showUpdateAlert.value = true
                 }
             }
-        }.onFailure {
-            val message = "Couldn't check for updates. Check your internet connection."
+        }.onFailure { err ->
+            val message = when {
+                err.message?.contains("HTTP 403", ignoreCase = true) == true ||
+                    err.message?.contains("HTTP 429", ignoreCase = true) == true ->
+                    "GitHub rate limit reached. Try again in a few minutes."
+                err.message?.contains("HTTP ", ignoreCase = true) == true ->
+                    "Couldn't check for updates (${err.message})."
+                else ->
+                    "Couldn't check for updates. Check your internet connection."
+            }
             _updateState.value = if (manual) UpdateCheckState.Error(message) else UpdateCheckState.Idle
             if (manual) {
                 _statusBanner.value = message

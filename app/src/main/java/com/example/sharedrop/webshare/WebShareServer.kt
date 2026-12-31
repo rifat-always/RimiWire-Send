@@ -592,7 +592,7 @@ class WebShareServer(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShareDrop Web Share</title>
+  <title>RimiWire Send Web Share</title>
   <style>
     body { margin:0; font-family:Roboto,system-ui,-apple-system,sans-serif; background:#101416; color:#F2F6F5; padding:20px; }
     .card { max-width:640px; margin:0 auto 16px; background:#171E20; border:1px solid #3A4849; border-radius:18px; padding:20px; }
@@ -615,7 +615,7 @@ class WebShareServer(
 <body>
   <div class="card">
     <span class="badge">Offline Local LAN • No Internet Required</span>
-    <h1>ShareDrop Web Share</h1>
+    <h1>RimiWire Send Web Share</h1>
     <p class="sub" id="approvalMsg">Checking phone approval...</p>
   </div>
   <div class="card" id="clipCard" style="display:none;">
@@ -683,7 +683,7 @@ async function refresh() {
     document.getElementById('filesCard').style.display = 'none';
     return;
   }
-  document.getElementById('approvalMsg').textContent = 'Connected to ShareDrop. Ready to transfer.';
+  document.getElementById('approvalMsg').textContent = 'Connected to RimiWire Send. Ready to transfer.';
   document.getElementById('clipCard').style.display = 'block';
   document.getElementById('uploadCard').style.display = 'block';
   document.getElementById('filesCard').style.display = 'block';

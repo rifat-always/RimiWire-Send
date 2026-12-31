@@ -48,7 +48,7 @@ import com.example.ui.theme.ShareDropThemeTokens
 import com.example.ui.theme.tabular
 
 /**
- * In-app update dialog that fetches the GitHub Release APK directly inside ShareDrop
+ * In-app update dialog that fetches the GitHub Release APK directly inside RimiWire Send
  * with live download progress and triggers Android's package installer when ready.
  */
 @Composable

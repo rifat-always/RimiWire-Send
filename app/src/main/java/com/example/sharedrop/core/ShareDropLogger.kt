@@ -6,7 +6,7 @@ import android.util.Log
  * Lightweight logger that avoids leaking pairing tokens or authentication material.
  */
 object ShareDropLogger {
-    private const val TAG = "ShareDrop"
+    private const val TAG = "RimiWireSend"
 
     fun d(component: String, message: String) {
         Log.d("$TAG/$component", message)

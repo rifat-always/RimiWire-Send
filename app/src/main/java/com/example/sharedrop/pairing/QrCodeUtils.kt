@@ -47,7 +47,7 @@ object QrCodeUtils {
             return Result.failure(IllegalArgumentException("QR code payload is empty or too large."))
         }
         if (!trimmed.startsWith("$PAYLOAD_SCHEME?data=")) {
-            return Result.failure(IllegalArgumentException("Not a valid ShareDrop pairing QR code."))
+            return Result.failure(IllegalArgumentException("Not a valid RimiWire Send pairing QR code."))
         }
         return runCatching {
             val encodedJson = trimmed.substringAfter("?data=")
@@ -55,7 +55,7 @@ object QrCodeUtils {
             val json = JSONObject(jsonStr)
             val version = json.getInt("v")
             require(version == PairingPayload.CURRENT_PROTOCOL_VERSION) {
-                "Incompatible ShareDrop protocol version ($version)."
+                "Incompatible RimiWire Send protocol version ($version)."
             }
             val sessionId = json.getString("s")
             val host = json.getString("h")

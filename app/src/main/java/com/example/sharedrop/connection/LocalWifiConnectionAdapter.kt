@@ -77,7 +77,7 @@ class LocalWifiConnectionAdapter(
     @Volatile
     private var isDiscoveringActive = false
     @Volatile
-    private var advertisedName: String = "ShareDrop"
+    private var advertisedName: String = "RimiWire Send"
     @Volatile
     private var advertisedPort: Int = 45880
 
@@ -98,7 +98,7 @@ class LocalWifiConnectionAdapter(
 
     override suspend fun startAdvertising(deviceName: String, port: Int): Result<Unit> {
         val sanitizedName = deviceName.replace(Regex("[^A-Za-z0-9 _-]"), "").trim().take(24)
-            .ifBlank { "ShareDrop" }
+            .ifBlank { "RimiWire Send" }
         advertisedName = sanitizedName
         advertisedPort = port
         isAdvertisingActive = true
@@ -332,7 +332,7 @@ class LocalWifiConnectionAdapter(
                             }
                         }
                         TYPE_HERE -> {
-                            val name = json.optString("name").ifBlank { "ShareDrop Device" }.take(32)
+                            val name = json.optString("name").ifBlank { "RimiWire Send Device" }.take(32)
                             val port = json.optInt("port", 45880)
                             if (port in 1024..65535) {
                                 udpPeersMap[remoteId] = PeerDevice(
@@ -506,7 +506,7 @@ class LocalWifiConnectionAdapter(
     private fun acquireMulticastLock() {
         runCatching {
             if (multicastLock == null) {
-                multicastLock = wifiManager?.createMulticastLock("ShareDropNsdLock")?.apply {
+                multicastLock = wifiManager?.createMulticastLock("RimiWireSendNsdLock")?.apply {
                     setReferenceCounted(false)
                 }
             }

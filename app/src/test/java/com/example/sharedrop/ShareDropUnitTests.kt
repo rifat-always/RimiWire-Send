@@ -55,7 +55,7 @@ class ShareDropUnitTests {
 
     @Test
     fun sha256_producesConsistentHexDigest() {
-        val data = "ShareDrop offline transfer payload".toByteArray()
+        val data = "RimiWire Send offline transfer payload".toByteArray()
         val digestA = FileUtils.computeSha256(ByteArrayInputStream(data))
         val digestB = FileUtils.computeSha256(ByteArrayInputStream(data))
         assertEquals(64, digestA.length)

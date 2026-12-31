@@ -62,7 +62,7 @@ enum class InstallResult {
 }
 
 /**
- * Checks public GitHub Releases for newer ShareDrop APK versions, downloads the APK
+ * Checks public GitHub Releases for newer RimiWire Send APK versions, downloads the APK
  * directly inside the app with live progress (never sending the user to GitHub),
  * and launches Android's system package installer via FileProvider.
  */
@@ -85,12 +85,15 @@ class AppUpdateManager(
                 connectTimeout = TIMEOUT_MS
                 readTimeout = TIMEOUT_MS
                 setRequestProperty("Accept", "application/vnd.github+json")
-                setRequestProperty("User-Agent", "ShareDrop-Android/$currentVersion")
+                setRequestProperty("User-Agent", "RimiWire-Send-Android/$currentVersion")
             }
             try {
                 val code = connection.responseCode
                 if (code == HttpURLConnection.HTTP_NOT_FOUND) {
                     return@runCatching null
+                }
+                if (code == HttpURLConnection.HTTP_FORBIDDEN || code == 429) {
+                    return@runCatching checkViaWebRedirectFallback(currentVersion)
                 }
                 if (code !in 200..299) {
                     error("GitHub returned HTTP $code")
@@ -133,7 +136,7 @@ class AppUpdateManager(
                 AppUpdateInfo(
                     tagName = tag,
                     versionName = normalizeVersionLabel(tag),
-                    title = json.optString("name").ifBlank { "ShareDrop $tag" },
+                    title = json.optString("name").ifBlank { "RimiWire Send $tag" },
                     releaseNotes = json.optString("body").trim().ifBlank { "Bug fixes and improvements." },
                     releaseUrl = releaseUrl,
                     apkDownloadUrl = apkUrl,
@@ -146,6 +149,44 @@ class AppUpdateManager(
             }
         }.onFailure { e ->
             ShareDropLogger.d(TAG, "Update check skipped/failed: ${e.message}")
+        }
+    }
+
+    /**
+     * Fallback used when api.github.com hits anonymous rate limits (HTTP 403/429) on shared IPs.
+     * Follows the non-API /releases/latest redirect to discover the newest tag and APK asset URL.
+     */
+    private fun checkViaWebRedirectFallback(currentVersion: String): AppUpdateInfo? {
+        val webUrl = "https://github.com/$owner/$repo/releases/latest"
+        val conn = (URL(webUrl).openConnection() as HttpURLConnection).apply {
+            requestMethod = "HEAD"
+            instanceFollowRedirects = false
+            connectTimeout = TIMEOUT_MS
+            readTimeout = TIMEOUT_MS
+            setRequestProperty("User-Agent", "RimiWire-Send-Android/$currentVersion")
+        }
+        return try {
+            val code = conn.responseCode
+            if (code !in listOf(301, 302, 303, 307, 308)) return null
+            val location = conn.getHeaderField("Location") ?: return null
+            val tag = location.substringAfterLast("/tag/").substringBefore("?").substringBefore("#").trim()
+            if (tag.isBlank() || tag == location || !isNewerVersion(tag, currentVersion)) return null
+            val version = normalizeVersionLabel(tag)
+            val apkName = "RimiWire-Send-$tag.apk"
+            val apkUrl = "https://github.com/$owner/$repo/releases/download/$tag/$apkName"
+            AppUpdateInfo(
+                tagName = tag,
+                versionName = version,
+                title = "RimiWire Send $tag",
+                releaseNotes = "A new version ($tag) is available on GitHub Releases.",
+                releaseUrl = location,
+                apkDownloadUrl = sanitizeUpdateUrl(apkUrl, allowedHostPrefix),
+                apkName = apkName,
+                apkSizeBytes = null,
+                publishedAt = null
+            )
+        } finally {
+            conn.disconnect()
         }
     }
 
@@ -232,7 +273,7 @@ class AppUpdateManager(
 
         val safeName = FileUtils.sanitizeFileName(
             info.apkName?.takeIf { it.endsWith(".apk", ignoreCase = true) }
-                ?: "ShareDrop-${info.versionName}.apk"
+                ?: "RimiWire-Send-${info.versionName}.apk"
         )
         val partFile = File(updatesDir, "$safeName.part")
         val finalFile = File(updatesDir, safeName)
@@ -323,7 +364,7 @@ class AppUpdateManager(
                 connectTimeout = DOWNLOAD_TIMEOUT_MS
                 readTimeout = DOWNLOAD_READ_TIMEOUT_MS
                 setRequestProperty("Accept", "application/octet-stream")
-                setRequestProperty("User-Agent", "ShareDrop-Android/$currentVersion")
+                setRequestProperty("User-Agent", "RimiWire-Send-Android/$currentVersion")
             }
             val code = conn.responseCode
             if (code in listOf(301, 302, 303, 307, 308)) {

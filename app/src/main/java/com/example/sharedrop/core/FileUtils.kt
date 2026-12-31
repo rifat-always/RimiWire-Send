@@ -51,7 +51,7 @@ object FileUtils {
     /**
      * Moves a verified temporary file into public shared storage on Android 10+ (zero permissions)
      * so photos/videos appear immediately in Gallery and other files appear in Downloads/ShareDrop.
-     * Falls back cleanly to internal ShareDrop storage on older Android or if MediaStore rejects a MIME.
+     * Falls back cleanly to internal RimiWire Send storage on older Android or if MediaStore rejects a MIME.
      */
     data class SavedFileResult(
         val displayName: String,
@@ -130,7 +130,7 @@ object FileUtils {
             }
         }
 
-        // Fallback: app-private received folder (always accessible inside ShareDrop's Files tab)
+        // Fallback: app-private received folder (always accessible inside RimiWire Send's Files tab)
         val receiveDir = receivedDir(context)
         val destFile = resolveConfinedFile(receiveDir, safeName)
         if (!tempFile.renameTo(destFile)) {
@@ -140,7 +140,7 @@ object FileUtils {
         return SavedFileResult(
             displayName = destFile.name,
             uriString = destFile.toURI().toString(),
-            folderLabel = "ShareDrop app storage",
+            folderLabel = "RimiWire Send app storage",
             localPath = destFile.absolutePath
         )
     }
@@ -249,7 +249,7 @@ object FileUtils {
     }
 
     /**
-     * Computes bytes occupied by ShareDrop temporary cache files (staged APKs, zipped folders,
+     * Computes bytes occupied by RimiWire Send temporary cache files (staged APKs, zipped folders,
      * downloaded in-app update APKs, and incomplete .part resume files).
      */
     fun tempCacheBytes(context: Context): Long {

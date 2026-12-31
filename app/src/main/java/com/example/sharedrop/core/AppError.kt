@@ -1,7 +1,7 @@
 package com.example.sharedrop.core
 
 /**
- * Centralized error model for ShareDrop with user-friendly messages and recovery actions.
+ * Centralized error model for RimiWire Send with user-friendly messages and recovery actions.
  */
 sealed class ShareDropError(
     open val title: String,
@@ -11,7 +11,7 @@ sealed class ShareDropError(
 ) {
     data object NoNearbyDevices : ShareDropError(
         title = "No nearby devices found",
-        message = "Make sure the other device has ShareDrop open on Receive mode.",
+        message = "Make sure the other device has RimiWire Send open on Receive mode.",
         recoveryHint = "Try scanning a QR code or switching to Wi-Fi Direct / Hotspot."
     )
 
@@ -24,7 +24,7 @@ sealed class ShareDropError(
     data class UnsupportedMethod(val methodName: String) : ShareDropError(
         title = "$methodName unavailable",
         message = "This device or Android version does not support $methodName.",
-        recoveryHint = "ShareDrop will automatically switch to an available connection method."
+        recoveryHint = "RimiWire Send will automatically switch to an available connection method."
     )
 
     data class ConnectionTimeout(val peerName: String) : ShareDropError(
@@ -42,7 +42,7 @@ sealed class ShareDropError(
     data class InvalidQrCode(val reason: String) : ShareDropError(
         title = "Invalid QR code",
         message = reason,
-        recoveryHint = "Scan a fresh ShareDrop QR code from the receiving device."
+        recoveryHint = "Scan a fresh RimiWire Send QR code from the receiving device."
     )
 
     data class ReceiverRejected(val peerName: String) : ShareDropError(
@@ -59,7 +59,7 @@ sealed class ShareDropError(
 
     data class PermissionDenied(val permissionLabel: String) : ShareDropError(
         title = "Permission required",
-        message = "ShareDrop needs $permissionLabel permission to perform this action.",
+        message = "RimiWire Send needs $permissionLabel permission to perform this action.",
         recoveryHint = "Grant permission when prompted or enable it in App Settings."
     )
 
@@ -72,7 +72,7 @@ sealed class ShareDropError(
     data class NetworkInterrupted(val detail: String) : ShareDropError(
         title = "Connection interrupted",
         message = detail,
-        recoveryHint = "Keep both devices nearby; ShareDrop can retry or resume safely."
+        recoveryHint = "Keep both devices nearby; RimiWire Send can retry or resume safely."
     )
 
     data class ChecksumMismatch(val fileName: String) : ShareDropError(
